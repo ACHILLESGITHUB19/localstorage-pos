@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/sales.css">
+<title>Admin Dashboard</title>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="brandname">
+        <div class="logo">
+          <img src="/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <h2>Gray Countryside Cafe</h2>
+      </div>
+      <div class="logout-container">
+        <button onclick="handleLogout()">Logout</button>
+      </div>
+    </nav>
+
+  <div class="dashboard-container">
+    
+    <!-- Left Column: Dashboard Sidebar -->
+    <div class="sidebar">
+      <div class="search-section">
+        <input type="text" class="search" id="menuSearch" placeholder="Search menu items..." onkeyup="debounceSearch(this.value)">
+      </div>
+      
+      <h2>Dashboard</h2>
+      <ul class="dashboard-menu">
+        <li><a href="/admindashboard/dashboard" onclick="showSection('dashboard')" class="active"></i> Dashboard</a></li>
+        <li><a href="/admindashboard/Inventory">Inventory</a></li>
+        <li><a href="/admindashboard/salesandreports">Sales Reports</a></li>
+        <li><a href="/admindashboard/orderhistory">Order History</a></li>
+        <li><a href="/admindashboard/addstaff">Add Staff</a></li>
+        <li><a href="/admindashboard/menumanagement">Menu Management</a></li>
+        <li><a href="/admindashboard/infosettings">Settings</a></li>
+      </ul>
+      <footer class="sidebar-footer">
+        &copy; 2026 For School Purposes Only. All rights reserved.
+      </footer>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- SALES OVERVIEW -->
+      <div class="charts-container">
+        <div class="chart-card" id="salesChart">
+          <div class="chart-header">
+            <h2>SALES OVERVIEW</h2>
+            <div class="chart-info-right">
+              <p class="total-revenue"><strong>Total Revenue:</strong> ₱0.00</p>
+              <p class="revenue-change-small"></p>
+            </div>
+          </div>
+          
+          <div class="chart-placeholder">
+            <div class="mock-chart">
+              <div class="chart-bars">
+                <!-- Chart bars will be populated dynamically -->
+              </div>
+              <div class="chart-labels">
+                <span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-footer">
+            <p><strong>Total Sales This Week:</strong> ₱0.00</p>
+            <p class="updated-time"></p>
+          </div>
+        </div>
+        
+       
+    
+    <!-- Day Sales Modal -->
+    <div class="day-sales-modal" id="daySalesModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalDayTitle"></h3>
+          <button class="close-modal" onclick="closeModal()">×</button>
+        </div>
+        <div class="sales-details" id="salesDetails">
+          <!-- Sales details will be populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="/script/inventory.js">
+</script>
+</body>
+</html>

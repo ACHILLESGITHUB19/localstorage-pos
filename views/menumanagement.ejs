@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/menu.css">
+<title>Menu Management</title>
+
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="brandname">
+        <div class="logo">
+          <img src="/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <h2>Gray Countryside Cafe</h2>
+      </div>
+      <div class="logout-container">
+        <button onclick="handleLogout()">Logout</button>
+      </div>
+    </nav>
+  
+  <!-- Toast Container -->
+ <div class="sidebar">
+      <div class="search-section">
+        <input type="text" class="search" id="menuSearch" placeholder="Search menu items..." onkeyup="debounceSearch(this.value)">
+      </div>
+      
+      <h2>Dashboard</h2>
+      <ul class="dashboard-menu">
+        <li><a href="/admindashboard/dashboard" onclick="showSection('dashboard')" class="active"></i> Dashboard</a></li>
+        <li><a href="/admindashboard/Inventory">Inventory</a></li>
+        <li><a href="/admindashboard/salesandreports">Sales Reports</a></li>
+        <li><a href="/admindashboard/orderhistory">Order History</a></li>
+        <li><a href="/admindashboard/addstaff">Add Staff</a></li>
+        <li><a href="/admindashboard/menumanagement">Menu Management</a></li>
+        <li><a href="/admindashboard/infosettings">Settings</a></li>
+      </ul>
+      <footer class="sidebar-footer">
+        &copy; 2026 For School Purposes Only. All rights reserved.
+      </footer>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h1><i class="fas fa-utensils"></i> Menu Management</h1>
+
+      <!-- Add Menu Form -->
+      <div class="card">
+        <h2><i class="fas fa-plus-circle"></i> Add New Menu Item</h2>
+        <form id="addMenuItemForm" onsubmit="addMenuItem(event)">
+          <div class="form-group">
+            <label>Item Name <span style="color: red;">*</span></label>
+            <input type="text" id="itemName" name="name" placeholder="Enter item name" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Price (₱) <span style="color: red;">*</span></label>
+            <input type="number" id="itemPrice" name="price" step="0.01" min="0" placeholder="0.00" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Category <span style="color: red;">*</span></label>
+            <select id="itemCategory" name="category" required>
+              <option value="">Select Category</option>
+              <option value="Rice Meals">Rice Meals</option>
+              <option value="Sizzling">Sizzling</option>
+              <option value="Drinks">Drinks</option>
+              <option value="Party Tray">Party Tray</option>
+              <option value="Coffee">Coffee</option>
+              <option value="Milk Tea">Milk Tea</option>
+              <option value="Snacks">Snacks & Appetizer</option>
+              <option value="Budget Meal">Budget Meal</option>
+              <option value="Desserts">Desserts</option>
+              <option value="Specialities">Specialities</option>
+              <option value="Frape">Frape</option>
+            </select>
+          </div>
+          
+          <button type="submit">
+            <i class="fas fa-plus"></i> Add Menu Item
+          </button>
+        </form>
+      </div>
+
+      <!-- Menu Items List -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2><i class="fas fa-list"></i> Menu Items</h2>
+          <div style="display: flex; gap: 10px;">
+            <input type="text" id="searchMenu" placeholder="Search items..." onkeyup="searchItems()" 
+                   style="padding: 10px; width: 200px; border: 2px solid #ddd; border-radius: 6px;">
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table id="menuTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="menuItemsBody">
+              <!-- Items will load here -->
+            </tbody>
+          </table>
+        </div>
+        
+        <div id="noItems" style="text-align: center; padding: 40px; display: none;">
+          <i class="fas fa-utensils" style="font-size: 50px; color: #ddd; margin-bottom: 20px;"></i>
+          <p style="color: #666;">No menu items found. Add your first item!</p>
+        </div>
+      </div>
+    </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h2><i class="fas fa-edit"></i> Edit Menu Item</h2>
+      <form id="editMenuItemForm" onsubmit="updateMenuItem(event)">
+        <input type="hidden" id="editItemId">
+        
+        <div class="form-group">
+          <label>Item Name</label>
+          <input type="text" id="editItemName" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Price (₱)</label>
+          <input type="number" id="editItemPrice" step="0.01" min="0" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Category</label>
+          <select id="editItemCategory" required>
+            <option value="Rice Meals">Rice Meals</option>
+            <option value="Sizzling">Sizzling</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Party Tray">Party Tray</option>
+            <option value="Coffee">Coffee</option>
+            <option value="Milk Tea">Milk Tea</option>
+            <option value="Snacks">Snacks & Appetizer</option>
+            <option value="Budget Meal">Budget Meal</option>
+            <option value="Desserts">Desserts</option>
+            <option value="Specialities">Specialities</option>
+            <option value="Frape">Frape</option>
+          </select>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" onclick="closeEditModal()" style="background: #6c757d;">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+          <button type="submit" style="background: #4CAF50;">
+            <i class="fas fa-save"></i> Update Item
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/script/admin.js">
+  </script>
+</body>
+</html>

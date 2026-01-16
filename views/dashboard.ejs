@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/dashboard.css">
+<title>Admin Dashboard</title>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="brandname">
+<div class="logo">
+<img src="/logo.png" alt="Logo" class="logo-img">
+</div>
+<h2>Gray Countryside Cafe</h2>
+</div>
+<div class="logout-container">
+<button onclick="handleLogout()">Logout</button>
+</div>
+</nav>
+
+<!-- Dashboard Container -->
+<div class="dashboard-container">
+<!-- Left Column: Dashboard Sidebar -->
+<div class="sidebar">
+<div class="search-section">
+<input type="text" class="search" id="menuSearch" placeholder="Search menu items..." onkeyup="debounceSearch(this.value)">
+</div>
+
+<h2>Dashboard</h2>
+<ul class="dashboard-menu">
+<li><a href="/admindashboard/dashboard" onclick="showSection('dashboard')" class="active">Dashboard</a></li>
+<li><a href="/admindashboard/Inventory">Inventory</a></li>
+<li><a href="/admindashboard/salesandreports">Sales Reports</a></li>
+<li><a href="/admindashboard/orderhistory">Order History</a></li>
+<li><a href="/admindashboard/addstaff">Add Staff</a></li>
+<li><a href="/admindashboard/menumanagement">Menu Management</a></li>
+<li><a href="/admindashboard/infosettings">Settings</a></li>
+</ul>
+<footer class="sidebar-footer">
+&copy; 2026 For School Purposes Only. All rights reserved.
+</footer>
+</div>
+
+<!-- Main Content Area -->
+<div class="main-content">
+<!-- DASHBOARD SECTION (Default View) -->
+<div id="dashboardSection" class="section-content active-section">
+
+   
+</body>
+</html>
+<script src="/script/admin.js"></script>
